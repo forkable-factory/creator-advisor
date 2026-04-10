@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Creator Advisor — Know what to do next</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:           #f9fafb;
+      --bg-card:      #ffffff;
+      --bg-card-alt:  #f3f4f6;
+      --border:       #e5e7eb;
+      --border-mid:   #d1d5db;
+      --text:         #15171a;
+      --text-muted:   #6b7280;
+      --text-dim:     #9ca3af;
+      --accent:       #30cf43;
+      --accent-dark:  #22a832;
+      --accent-light: rgba(48, 207, 67, 0.1);
+      --accent-border: rgba(48, 207, 67, 0.35);
+      --btn-bg:       #15171a;
+      --btn-text:     #ffffff;
+      --error:        #dc2626;
+      --error-bg:     #fef2f2;
+      --error-border: #fecaca;
+      --radius:       8px;
+      --radius-sm:    6px;
+      --shadow:       0 1px 3px rgba(0,0,0,0.06), 0 4px 12px rgba(0,0,0,0.04);
+      --shadow-md:    0 4px 16px rgba(0,0,0,0.08), 0 1px 4px rgba(0,0,0,0.04);
+      --max-w:        680px;
+      --font:         'Inter', system-ui, -apple-system, sans-serif;
+    }
+
+    html { font-size: 16px; -webkit-font-smoothing: antialiased; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    a { color: var(--text-muted); text-decoration: none; }
+    a:hover { color: var(--text); }
+
+    /* -- Nav ------------------------------------------------- */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(249,250,251,0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 24px;
+    }
+
+    .nav-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      height: 52px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .nav-logo .nav-icon {
+      width: 24px;
+      height: 24px;
+      background: var(--btn-bg);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      color: #ffffff;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .nav-link {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-muted);
+      padding: 5px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      text-decoration: none;
+      transition: all 0.15s;
+    }
+
+    .nav-link:hover {
+      border-color: var(--border);
+      background: var(--bg-card);
+      color: var(--text);
+    }
+
+    /* -- Shell ----------------------------------------------- */
+    .shell {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 48px 24px 80px;
+    }
+
+    /* -- Header ---------------------------------------------- */
+    .header {
+      margin-bottom: 40px;
+    }
+
+    .header-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-dark);
+      background: var(--accent-light);
+      border: 1px solid var(--accent-border);
+      padding: 4px 10px;
+      border-radius: 20px;
+      margin-bottom: 16px;
+    }
+
+    .header h1 {
+      font-size: clamp(26px, 5vw, 36px);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.2;
+      color: var(--text);
+      margin-bottom: 12px;
+    }
+
+    .header p {
+      font-size: 15px;
+      color: var(--text-muted);
+      max-width: 500px;
+      line-height: 1.7;
+    }
+
+    /* -- Card ------------------------------------------------ */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    .card-title {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--text-dim);
+      margin-bottom: 20px;
+    }
+
+    /* -- Form ------------------------------------------------ */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .form-grid .field-full {
+      grid-column: 1 / -1;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field-label {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .field-hint {
+      font-size: 11px;
+      color: var(--text-dim);
+      margin-top: 4px;
+      line-height: 1.4;
+    }
+
+    .field-hint.benchmark {
+      color: var(--accent-dark);
+      font-weight: 500;
+    }
+
+    input[type="text"],
+    input[type="number"] {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border-mid);
+      border-radius: var(--radius-sm);
+      color: var(--text);
+      font-family: var(--font);
+      font-size: 14px;
+      padding: 9px 12px;
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+      -moz-appearance: textfield;
+    }
+
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; }
+
+    input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-light);
+    }
+
+    input::placeholder { color: var(--text-dim); }
+
+    /* -- Button ---------------------------------------------- */
+    .btn-analyse {
+      width: 100%;
+      padding: 14px 24px;
+      background: var(--btn-bg);
+      color: var(--btn-text);
+      border: none;
+      border-radius: var(--radius);
+      font-family: var(--font);
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      cursor: pointer;
+      transition: opacity 0.15s, transform 0.1s;
+      margin-top: 8px;
+    }
+
+    .btn-analyse:hover { opacity: 0.88; }
+    .btn-analyse:active { transform: scale(0.99); }
+    .btn-analyse:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 16px;
+      background: var(--bg);
+      color: var(--text-muted);
+      border: 1px solid var(--border-mid);
+      border-radius: var(--radius-sm);
+      font-family: var(--font);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg-card-alt);
+      color: var(--text);
+      border-color: var(--border-mid);
+    }
+
+    /* -- Error ----------------------------------------------- */
+    .error-box {
+      display: none;
+      background: var(--error-bg);
+      border: 1px solid var(--error-border);
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+      font-size: 13px;
+      color: var(--error);
+      margin-top: 10px;
+    }
+
+    /* -- Loading --------------------------------------------- */
+    .loading {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 48px 24px;
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+
+    .spinner {
+      width: 18px;
+      height: 18px;
+      border: 2px solid var(--border-mid);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: spin 0.75s linear infinite;
+      flex-shrink: 0;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* -- Output ---------------------------------------------- */
+    #output { display: none; }
+
+    .output-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+    }
+
+    .output-title {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-dim);
+    }
+
+    /* Stage badge */
+    .stage-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 28px;
+      box-shadow: var(--shadow);
+      margin-bottom: 12px;
+    }
+
+    .stage-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--text-dim);
+      margin-bottom: 12px;
+    }
+
+    .stage-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+    }
+
+    .stage-badge::before {
+      content: '';
+      width: 10px;
+      height: 10px;
+      background: var(--accent);
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .stage-desc {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+
+    /* Lever card */
+    .lever-card {
+      background: var(--text);
+      border: 1px solid var(--text);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 12px;
+    }
+
+    .lever-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: rgba(255,255,255,0.45);
+      margin-bottom: 12px;
+    }
+
+    .lever-headline {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: #ffffff;
+      line-height: 1.4;
+      margin-bottom: 10px;
+    }
+
+    .lever-body {
+      font-size: 13px;
+      color: rgba(255,255,255,0.68);
+      line-height: 1.75;
+    }
+
+    /* Recommendations card */
+    .recs-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+      margin-bottom: 12px;
+    }
+
+    .recs-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--text-dim);
+      margin-bottom: 20px;
+    }
+
+    .rec-item {
+      display: flex;
+      gap: 16px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .rec-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .rec-item:first-child { padding-top: 0; }
+
+    .rec-num {
+      width: 24px;
+      height: 24px;
+      background: var(--accent-light);
+      border: 1px solid var(--accent-border);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent-dark);
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .rec-content {
+      font-size: 14px;
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    .rec-content strong {
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    /* 30-day focus card */
+    .focus-card {
+      background: var(--accent-light);
+      border: 1px solid var(--accent-border);
+      border-radius: var(--radius);
+      padding: 24px 28px;
+      margin-bottom: 12px;
+    }
+
+    .focus-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--accent-dark);
+      margin-bottom: 10px;
+    }
+
+    .focus-body {
+      font-size: 14px;
+      color: var(--text);
+      line-height: 1.75;
+    }
+
+    /* Metrics snapshot */
+    .snapshot-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 28px;
+      box-shadow: var(--shadow);
+      margin-bottom: 12px;
+    }
+
+    .snapshot-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--text-dim);
+      margin-bottom: 16px;
+    }
+
+    .snapshot-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 10px;
+    }
+
+    .snapshot-metric {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .snapshot-metric-label {
+      font-size: 11px;
+      color: var(--text-dim);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .snapshot-metric-value {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    .snapshot-metric-bench {
+      font-size: 10.5px;
+      color: var(--text-dim);
+    }
+
+    .snapshot-metric.good  { border-left: 3px solid #22c55e; }
+    .snapshot-metric.ok    { border-left: 3px solid #f59e0b; }
+    .snapshot-metric.bad   { border-left: 3px solid #ef4444; }
+    .snapshot-metric.neutral { border-left: 3px solid var(--border-mid); }
+
+    .snapshot-status {
+      font-size: 10.5px;
+      font-weight: 600;
+    }
+    .snapshot-metric.good  .snapshot-status { color: #16a34a; }
+    .snapshot-metric.ok    .snapshot-status { color: #d97706; }
+    .snapshot-metric.bad   .snapshot-status { color: #dc2626; }
+    .snapshot-metric.neutral .snapshot-status { color: var(--text-dim); }
+
+    /* Markdown within output */
+    .md-output p { margin-bottom: 0; line-height: 1.75; }
+    .md-output strong { font-weight: 600; }
+    .md-output em { font-style: italic; }
+    .md-output h1, .md-output h2, .md-output h3, .md-output h4 {
+      font-size: inherit;
+      font-weight: 600;
+      line-height: 1.5;
+    }
+
+    /* Output footer */
+    .output-footer {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 8px;
+    }
+
+    /* -- Divider --------------------------------------------- */
+    .divider {
+      height: 1px;
+      background: var(--border);
+      margin: 32px 0;
+    }
+
+    /* -- Footer ---------------------------------------------- */
+    .footer {
+      text-align: center;
+      padding: 32px 24px;
+      font-size: 12px;
+      color: var(--text-dim);
+      border-top: 1px solid var(--border);
+    }
+
+    .footer a { color: var(--text-muted); }
+    .footer a:hover { color: var(--text); }
+
+    /* -- Responsive ------------------------------------------ */
+    @media (max-width: 580px) {
+      .shell { padding: 32px 16px 64px; }
+      .form-grid { grid-template-columns: 1fr; }
+      .form-grid .field-full { grid-column: auto; }
+      .header h1 { font-size: 26px; }
+      .lever-headline { font-size: 18px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Nav -->
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">
+      <div class="nav-icon">&#x25C8;</div>
+      Creator Advisor
+    </a>
+    <div class="nav-links">
+      <a href="https://github.com/forkable-factory/creator-advisor" target="_blank" class="nav-link">GitHub</a>
+      <a href="https://github.com/forkable-factory" target="_blank" class="nav-link">Forkable Factory</a>
+    </div>
+  </div>
+</nav>
+
+<div class="shell">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="header-tag">
+      <span>&#x25CF;</span> Creator Tool
+    </div>
+    <h1>Know what to do next.</h1>
+    <p>Your platform tells you your numbers. This tells you what they mean. Enter your publication metrics and get a clear diagnosis of your media business &mdash; and your biggest lever right now.</p>
+  </div>
+
+  <!-- Error -->
+  <div class="error-box" id="errorBox"></div>
+
+  <!-- Form card -->
+  <div class="card">
+    <div class="card-title">Your publication metrics</div>
+    <div class="form-grid">
+
+      <div class="field field-full">
+        <label class="field-label" for="publicationName">Publication name <span style="color:var(--text-dim);font-weight:400;">(optional)</span></label>
+        <input type="text" id="publicationName" placeholder="e.g. The Dispatch, Finimize, Your Niche Weekly">
+      </div>
+
+      <div class="field field-full">
+        <label class="field-label" for="subscribers">Total subscribers <span style="color:var(--error);font-size:11px;">required</span></label>
+        <input type="number" id="subscribers" placeholder="e.g. 2500" min="0">
+      </div>
+
+      <div class="field">
+        <label class="field-label" for="growth">Monthly growth rate (%)</label>
+        <input type="number" id="growth" placeholder="e.g. 4.2" step="0.1" min="0">
+        <span class="field-hint benchmark">Industry avg: 3–8%</span>
+      </div>
+
+      <div class="field">
+        <label class="field-label" for="openRate">Email open rate (%)</label>
+        <input type="number" id="openRate" placeholder="e.g. 42" step="0.1" min="0" max="100">
+        <span class="field-hint benchmark">Industry avg: 28–45%</span>
+      </div>
+
+      <div class="field">
+        <label class="field-label" for="conversion">Free-to-paid conversion (%)</label>
+        <input type="number" id="conversion" placeholder="e.g. 2.8" step="0.1" min="0" max="100">
+        <span class="field-hint benchmark">Industry avg: 2–5%</span>
+      </div>
+
+      <div class="field">
+        <label class="field-label" for="churn">Monthly paid churn (%)</label>
+        <input type="number" id="churn" placeholder="e.g. 1.5" step="0.1" min="0" max="100">
+        <span class="field-hint benchmark">Industry avg: 1–3%</span>
+      </div>
+
+      <div class="field">
+        <label class="field-label" for="postsPerMonth">Posts per month</label>
+        <input type="number" id="postsPerMonth" placeholder="e.g. 4" min="0">
+        <span class="field-hint">How often do you publish?</span>
+      </div>
+
+      <div class="field">
+        <label class="field-label" for="mrr">Monthly recurring revenue ($) <span style="color:var(--text-dim);font-weight:400;">(optional)</span></label>
+        <input type="number" id="mrr" placeholder="e.g. 1200" min="0">
+        <span class="field-hint">Paid subscriber revenue only</span>
+      </div>
+
+    </div>
+  </div>
+
+  <button class="btn-analyse" id="analyseBtn" onclick="analyse()">Analyse my publication &#x2192;</button>
+
+  <!-- Loading -->
+  <div class="loading" id="loading">
+    <div class="spinner"></div>
+    <span>Analysing your publication...</span>
+  </div>
+
+  <!-- Output -->
+  <div id="output">
+    <div class="divider"></div>
+    <div class="output-meta">
+      <div class="output-title">Your diagnosis</div>
+      <div id="outputMeta" style="font-size:12px;color:var(--text-dim);font-weight:500;"></div>
+    </div>
+
+    <!-- Stage -->
+    <div class="stage-card">
+      <div class="stage-label">Creator stage</div>
+      <div class="stage-badge" id="stageBadge"></div>
+      <div class="stage-desc md-output" id="stageDesc"></div>
+    </div>
+
+    <!-- Metrics snapshot -->
+    <div class="snapshot-card" id="snapshotCard" style="display:none;">
+      <div class="snapshot-label">Metrics at a glance</div>
+      <div class="snapshot-grid" id="snapshotGrid"></div>
+    </div>
+
+    <!-- Lever -->
+    <div class="lever-card">
+      <div class="lever-label">Your biggest lever</div>
+      <div class="lever-headline" id="leverHeadline"></div>
+      <div class="lever-body md-output" id="leverBody"></div>
+    </div>
+
+    <!-- Recommendations -->
+    <div class="recs-card">
+      <div class="recs-label">Top 3 recommendations</div>
+      <div id="recsList"></div>
+    </div>
+
+    <!-- 30-day focus -->
+    <div class="focus-card">
+      <div class="focus-label">30-day focus</div>
+      <div class="focus-body md-output" id="focusBody"></div>
+    </div>
+
+    <div class="output-footer">
+      <button class="btn-secondary" onclick="reset()">&#x2190; Analyse again</button>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    Part of <a href="https://github.com/forkable-factory" target="_blank">Forkable Factory</a> &middot;
+    Built by <a href="https://romanmartins.com" target="_blank">Roman Martins</a> using Claude API &middot;
+    <a href="https://github.com/forkable-factory/creator-advisor" target="_blank">View on GitHub</a>
+  </div>
+
+</div>
+
+<script>
+  const SYSTEM_PROMPT = `You are a senior media business advisor specialising in independent newsletter and publication businesses. You are analysing a creator's business metrics to give them a precise diagnosis and actionable guidance.
+
+Your output must follow this exact structure with these exact section headers:
+
+## Creator Stage
+One of: Early Traction / Growing Audience / Monetising / Scaling
+Follow with 1-2 sentences explaining why they're at this stage.
+
+## Biggest Lever
+A single headline (max 10 words, plain text only — no asterisks or markdown) naming the most important thing to improve.
+Follow with 2-3 sentences explaining the diagnosis — what the numbers reveal and why this is the most important lever right now. Be specific to their actual numbers.
+
+## Top 3 Recommendations
+Three numbered, specific, actionable recommendations. Each should have a bold action phrase followed by a concrete explanation (1-2 sentences). Tie recommendations directly to the metrics provided.
+
+## 30-Day Focus
+2-3 sentences on what to actively do and measure in the next 30 days. Make it specific enough to act on Monday morning.
+
+Tone: direct, knowledgeable, specific. Like a peer who knows the media business well and respects the creator's intelligence. No generic advice. Everything should be traceable to their actual numbers.`;
+
+  function buildUserPrompt() {
+    const name = document.getElementById('publicationName').value.trim() || 'Not specified';
+    const subscribers = document.getElementById('subscribers').value || 'Not provided';
+    const growth = document.getElementById('growth').value;
+    const openRate = document.getElementById('openRate').value;
+    const conversion = document.getElementById('conversion').value;
+    const churn = document.getElementById('churn').value;
+    const posts = document.getElementById('postsPerMonth').value;
+    const mrr = document.getElementById('mrr').value;
+
+    return `Analyse this publication:
+
+Publication: ${name}
+Total subscribers: ${subscribers}
+Monthly growth rate: ${growth ? growth + '%' : 'Not provided'}
+Email open rate: ${openRate ? openRate + '%' : 'Not provided'}
+Free-to-paid conversion rate: ${conversion ? conversion + '%' : 'Not provided'}
+Monthly paid churn: ${churn ? churn + '%' : 'Not provided'}
+Posts per month: ${posts || 'Not provided'}
+MRR: ${mrr ? '$' + mrr : 'Not provided'}
+
+Provide a diagnosis following the required structure.`;
+  }
+
+  function parseResponse(text) {
+    // Extract sections by markdown headers
+    const sections = {};
+    const parts = text.split(/^## /m).filter(Boolean);
+
+    for (const part of parts) {
+      const lineEnd = part.indexOf('\n');
+      const header = lineEnd > -1 ? part.slice(0, lineEnd).trim() : part.trim();
+      const body = lineEnd > -1 ? part.slice(lineEnd + 1).trim() : '';
+      sections[header] = body;
+    }
+
+    return sections;
+  }
+
+  function renderOutput(sections, pubName) {
+    // Creator Stage
+    const stageSection = sections['Creator Stage'] || '';
+    const stageLines = stageSection.split('\n').filter(Boolean);
+    const stageName = stageLines[0] || '';
+    const stageDesc = stageLines.slice(1).join(' ').trim();
+
+    document.getElementById('stageBadge').textContent = stageName;
+    document.getElementById('stageDesc').innerHTML = marked.parse(stageDesc);
+
+    // Biggest Lever
+    const leverSection = sections['Biggest Lever'] || '';
+    const leverLines = leverSection.split('\n').filter(Boolean);
+    const leverHeadline = leverLines[0] || '';
+    const leverBody = leverLines.slice(1).join('\n').trim();
+
+    // Strip any markdown bold markers from headline
+    const cleanHeadline = leverHeadline.replace(/\*\*(.*?)\*\*/g, '$1').replace(/\*(.*?)\*/g, '$1');
+    document.getElementById('leverHeadline').textContent = cleanHeadline;
+    document.getElementById('leverBody').innerHTML = marked.parse(leverBody);
+
+    // Top 3 Recommendations
+    const recsSection = sections['Top 3 Recommendations'] || '';
+    const recsList = document.getElementById('recsList');
+    recsList.innerHTML = '';
+
+    // Split by numbered items
+    const recItems = recsSection.split(/\n(?=\d+\.)/m).filter(s => s.trim());
+    recItems.forEach((item, i) => {
+      const cleaned = item.replace(/^\d+\.\s*/, '').trim();
+      const div = document.createElement('div');
+      div.className = 'rec-item';
+      div.innerHTML = `
+        <div class="rec-num">${i + 1}</div>
+        <div class="rec-content md-output">${marked.parse(cleaned)}</div>
+      `;
+      recsList.appendChild(div);
+    });
+
+    // If parsing didn't split well, fall back to rendering all at once
+    if (recItems.length === 0) {
+      const div = document.createElement('div');
+      div.className = 'rec-content md-output';
+      div.innerHTML = marked.parse(recsSection);
+      recsList.appendChild(div);
+    }
+
+    // 30-Day Focus
+    const focusSection = sections['30-Day Focus'] || '';
+    document.getElementById('focusBody').innerHTML = marked.parse(focusSection);
+
+    // Metrics snapshot
+    renderMetricsSnapshot();
+
+    // Meta
+    const pubDisplay = pubName || 'your publication';
+    document.getElementById('outputMeta').textContent = pubDisplay;
+  }
+
+  function renderMetricsSnapshot() {
+    const growth     = parseFloat(document.getElementById('growth').value);
+    const openRate   = parseFloat(document.getElementById('openRate').value);
+    const conversion = parseFloat(document.getElementById('conversion').value);
+    const churn      = parseFloat(document.getElementById('churn').value);
+    const posts      = parseFloat(document.getElementById('postsPerMonth').value);
+    const mrr        = parseFloat(document.getElementById('mrr').value);
+    const subs       = parseFloat(document.getElementById('subscribers').value);
+
+    const metrics = [];
+
+    if (!isNaN(growth))
+      metrics.push({
+        label: 'Monthly growth',
+        value: growth + '%',
+        bench: 'Avg: 3\u20138%',
+        status: growth >= 5 ? 'good' : growth >= 2 ? 'ok' : 'bad',
+        tag: growth >= 5 ? 'Strong' : growth >= 2 ? 'Moderate' : 'Low'
+      });
+
+    if (!isNaN(openRate))
+      metrics.push({
+        label: 'Open rate',
+        value: openRate + '%',
+        bench: 'Avg: 28\u201345%',
+        status: openRate >= 40 ? 'good' : openRate >= 28 ? 'ok' : 'bad',
+        tag: openRate >= 40 ? 'Above avg' : openRate >= 28 ? 'Average' : 'Below avg'
+      });
+
+    if (!isNaN(conversion))
+      metrics.push({
+        label: 'Free-to-paid',
+        value: conversion + '%',
+        bench: 'Avg: 2\u20135%',
+        status: conversion >= 3 ? 'good' : conversion >= 1 ? 'ok' : 'bad',
+        tag: conversion >= 3 ? 'Healthy' : conversion >= 1 ? 'Improving' : 'Needs work'
+      });
+
+    if (!isNaN(churn))
+      metrics.push({
+        label: 'Paid churn',
+        value: churn + '%',
+        bench: 'Avg: 1\u20133%',
+        status: churn <= 2 ? 'good' : churn <= 4 ? 'ok' : 'bad',
+        tag: churn <= 2 ? 'Healthy' : churn <= 4 ? 'Elevated' : 'High'
+      });
+
+    if (!isNaN(posts))
+      metrics.push({
+        label: 'Posts / month',
+        value: posts,
+        bench: 'Aim: 4+',
+        status: posts >= 4 ? 'good' : posts >= 2 ? 'ok' : 'bad',
+        tag: posts >= 4 ? 'Consistent' : posts >= 2 ? 'Infrequent' : 'Sparse'
+      });
+
+    if (!isNaN(mrr) && !isNaN(subs) && subs > 0)
+      metrics.push({
+        label: 'ARPU',
+        value: '$' + (mrr / subs).toFixed(2),
+        bench: 'Per subscriber',
+        status: 'neutral',
+        tag: 'Monthly revenue / sub'
+      });
+
+    const card = document.getElementById('snapshotCard');
+    const grid = document.getElementById('snapshotGrid');
+
+    if (metrics.length === 0) { card.style.display = 'none'; return; }
+
+    grid.innerHTML = '';
+    metrics.forEach(m => {
+      const el = document.createElement('div');
+      el.className = `snapshot-metric ${m.status}`;
+      el.innerHTML = `
+        <div class="snapshot-metric-label">${m.label}</div>
+        <div class="snapshot-metric-value">${m.value}</div>
+        <div class="snapshot-status">${m.tag}</div>
+        <div class="snapshot-metric-bench">${m.bench}</div>
+      `;
+      grid.appendChild(el);
+    });
+
+    card.style.display = 'block';
+  }
+
+  async function analyse() {
+    const subscribers = document.getElementById('subscribers').value.trim();
+    const errorBox = document.getElementById('errorBox');
+    errorBox.style.display = 'none';
+
+    if (!subscribers) {
+      errorBox.textContent = 'Total subscribers is required to generate a diagnosis.';
+      errorBox.style.display = 'block';
+      return;
+    }
+
+    const btn = document.getElementById('analyseBtn');
+    const loading = document.getElementById('loading');
+    const output = document.getElementById('output');
+
+    btn.disabled = true;
+    btn.textContent = 'Analysing\u2026';
+    loading.style.display = 'flex';
+    output.style.display = 'none';
+
+    const userPrompt = buildUserPrompt();
+    const pubName = document.getElementById('publicationName').value.trim();
+
+    try {
+      const response = await fetch('/api/claude', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          system: SYSTEM_PROMPT,
+          messages: [{ role: 'user', content: userPrompt }],
+          max_tokens: 1200
+        })
+      });
+
+      if (!response.ok) {
+        const err = await response.json().catch(() => ({}));
+        throw new Error(err?.error || `API error ${response.status}`);
+      }
+
+      const data = await response.json();
+      const text = data.content[0].text;
+      const sections = parseResponse(text);
+
+      renderOutput(sections, pubName);
+
+      output.style.display = 'block';
+      output.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+    } catch (err) {
+      errorBox.textContent = `Error: ${err.message || 'Something went wrong. Please try again.'}`;
+      errorBox.style.display = 'block';
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'Analyse my publication \u2192';
+      loading.style.display = 'none';
+    }
+  }
+
+  function reset() {
+    document.getElementById('output').style.display = 'none';
+    document.getElementById('errorBox').style.display = 'none';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+</script>
+
+</body>
+</html>
